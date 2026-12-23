@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #B7191D;
+  --color-brand-red-dark: #8E1114;
+  --color-brand-yellow: #F5C51B;
+  --color-brand-yellow-deep: #E0AE06;
+  --color-brand-black: #171717;
+  --color-brand-white: #FFFFFF;
+  --color-brand-cream: #F5F1E9;
+  --color-brand-veg: #1B8A3E;
+
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-playful: "Fredoka", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  background-color: #F5F1E9;
+  color: #171717;
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: #F5F1E9;
+  color: #171717;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tactile menu paper grain overlay */
+.paper-texture {
+  background-color: #F5F1E9;
+  background-image: radial-gradient(rgba(23, 23, 23, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.paper-white {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(183, 25, 29, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Bold editorial typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+.font-playful {
+  font-family: var(--font-playful);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Crisp offset poster shadows (no sloppy blur/glassmorphism) */
+.shadow-poster-dark {
+  box-shadow: 5px 5px 0 #171717;
+}
+
+.shadow-poster-red {
+  box-shadow: 5px 5px 0 #B7191D;
+}
+
+.shadow-poster-yellow {
+  box-shadow: 5px 5px 0 #F5C51B;
+}
+
+.shadow-poster-sm {
+  box-shadow: 3px 3px 0 #171717;
+}
+
+/* Cut-out food blend utility for pure-white studio photos on light grounds */
+.cutout-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Text outline accent */
+.text-stroke-red {
+  -webkit-text-stroke: 2px #B7191D;
+  color: transparent;
+}
+
+.text-stroke-yellow {
+  -webkit-text-stroke: 2px #F5C51B;
+  color: transparent;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke: 2px #171717;
+  color: transparent;
+}
+
+/* Marquee animation (opt-in motion) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track.is-playing {
+    animation: marquee-scroll 26s linear infinite;
+  }
+  .marquee-track.is-playing:hover,
+  .marquee-track.is-playing:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+/* Gentle idle float for decorative food elements */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(calc(var(--float-rot, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-idle {
+    animation: gentle-float var(--float-dur, 4.5s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F1E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B7191D;
+  border: 2px solid #F5F1E9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E1114;
+}
+
+/* Focus outline clarity */
+:focus-visible {
+  outline: 3px solid #F5C51B;
+  outline-offset: 2px;
+}
+
+/* Hide default cursor only when custom cursor active on desktop */
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Poster button press feel */
+.btn-poster {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.btn-poster:hover {
+  transform: translate3d(-2px, -2px, 0);
+}
+
+.btn-poster:active {
+  transform: translate3d(3px, 3px, 0);
+  box-shadow: 1px 1px 0 #171717;
+}
+
+/* Torn/zigzag editorial divider */
+.zigzag-red-bottom {
+  background-image: linear-gradient(135deg, #B7191D 50%, transparent 50%),
+    linear-gradient(225deg, #B7191D 50%, transparent 50%);
+  background-size: 28px 14px;
+  background-repeat: repeat-x;
+  height: 14px;
+}
+
+.zigzag-yellow-top {
+  background-image: linear-gradient(315deg, #F5C51B 50%, transparent 50%),
+    linear-gradient(45deg, #F5C51B 50%, transparent 50%);
+  background-size: 28px 14px;
+  background-repeat: repeat-x;
+  height: 14px;
+}
+
+.zigzag-cream-top {
+  background-image: linear-gradient(315deg, #F5F1E9 50%, transparent 50%),
+    linear-gradient(45deg, #F5F1E9 50%, transparent 50%);
+  background-size: 28px 14px;
+  background-repeat: repeat-x;
+  height: 14px;
+}
+
+.zigzag-dark-top {
+  background-image: linear-gradient(315deg, #171717 50%, transparent 50%),
+    linear-gradient(45deg, #171717 50%, transparent 50%);
+  background-size: 28px 14px;
+  background-repeat: repeat-x;
+  height: 14px;
+}
